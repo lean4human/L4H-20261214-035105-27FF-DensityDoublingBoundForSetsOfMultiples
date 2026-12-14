@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-035105-27FF-DensityDoublingBoundForSetsOfMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "deb95dbb31fd5c8d0149d953c40e68cde7a69648823d7715e0e4a0971f308661",
+      "source": {
+        "revision": "a09cd7f34ee1d1c0913df775fce09ef25fb6aff1",
+        "path": "README.md",
+        "sha256": "f50f560984787c81175289225277f4e17a5b92ee4fd550b228ab1b7727fdff5c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 2, Problem 6, equation (1), printed p. 150 (PDF p. 16)",
+        "prior_credit": "Paul Erdős posed the question in the cited 1966 paper. The Formal Conjectures authors recorded the corresponding Lean statement in the linked revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a nonempty finite set of positive integers. For each positive integer $x$, let $B(x)$ count the positive integers at most $x$ that are divisible by at least one element of $A$. Count each integer only once. Is it true that for every $m>n\\geq\\max A$,\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+          "title": "Can the density of a set of multiples double? (Erdős Problem 488)",
+          "value": "Formalizing the strict bound for two finite initial intervals gives an exact criterion for verifying a proof or a finite counterexample."
+        },
+        "zh": {
+          "statement": "设 $A$ 为非空的有限正整数集合。对每个正整数 $x$，令 $B(x)$ 表示不超过 $x$ 且能被 $A$ 中至少一个元素整除的正整数个数。每个整数只计一次。当 $m>n\\geq\\max A$ 时，是否总有\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+          "title": "倍数集的密度能否翻倍（埃尔德什问题 488）",
+          "value": "将两个有限初始区间的密度严格上界写成闭合命题，便于核验原问的证明或有限反例。"
+        }
+      }
+    }
+  }
 }
