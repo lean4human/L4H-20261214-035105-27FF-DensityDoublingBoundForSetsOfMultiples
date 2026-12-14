@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a nonempty finite set of positive integers.",
+      "id": "en-generators",
+      "lean_fragment": "∀ (A : Finset ℕ), A.Nonempty → 0 ∉ A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $x$, let $B(x)$ count the positive integers at most $x$ that are divisible by at least one element of $A$. Count each integer only once.",
+      "id": "en-count",
+      "lean_fragment": "let B : ℕ → ℕ := fun x =>\n    ((Finset.Icc 1 x).filter (fun b => ∃ a ∈ A, a ∣ b)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be a nonempty finite set of positive integers, and let $m$ and $n$ be positive integers satisfying $m>n\\geq\\max A$.",
+      "id": "en-scales",
+      "lean_fragment": "∀ (n m : ℕ), n < m → (∀ a ∈ A, a ≤ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $m>n\\geq\\max A$,\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+      "id": "en-bound",
+      "lean_fragment": "(B m : ℚ) / (m : ℚ) < 2 * ((B n : ℚ) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $A$ 为非空的有限正整数集合。",
+      "id": "zh-generators",
+      "lean_fragment": "∀ (A : Finset ℕ), A.Nonempty → 0 ∉ A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $x$，令 $B(x)$ 表示不超过 $x$ 且能被 $A$ 中至少一个元素整除的正整数个数。每个整数只计一次。",
+      "id": "zh-count",
+      "lean_fragment": "let B : ℕ → ℕ := fun x =>\n    ((Finset.Icc 1 x).filter (fun b => ∃ a ∈ A, a ∣ b)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $A$ 为非空的有限正整数集合，$m$ 和 $n$ 为满足 $m>n\\geq\\max A$ 的正整数。",
+      "id": "zh-scales",
+      "lean_fragment": "∀ (n m : ℕ), n < m → (∀ a ∈ A, a ≤ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $m>n\\geq\\max A$ 时，是否总有\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+      "id": "zh-bound",
+      "lean_fragment": "(B m : ℚ) / (m : ℚ) < 2 * ((B n : ℚ) / (n : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29957f0f35ee35a9b6e158e741f2f8040ad2e86e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition captures the full comparison of two finite initial intervals. It gives a precise target for checking the strict bound or refuting it by a finite counterexample.",
+      "credit": "Paul Erdős posed the multiples question in the cited 1966 paper. The Formal Conjectures Authors recorded the corresponding Lean statement. Declan Gessel, working with GPT-6 Astra in Codex, supplied the finite counterexample verified by Jig.",
+      "motivation": "Erdős asked whether extending an initial interval can make the proportion covered by a fixed set of divisors reach twice its former value.",
+      "statement": "Let $A$ be a nonempty finite set of positive integers. For each positive integer $x$, let $B(x)$ count the positive integers at most $x$ that are divisible by at least one element of $A$. Count each integer only once. Is it true that for every $m>n\\geq\\max A$,\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+      "title": "Can the density of a set of multiples double? (Erdős Problem 488)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题完整表达两个有限初始区间的密度比较。可据此核验严格上界的证明，或用有限反例证明其否定。",
+      "credit": "保罗·埃尔德什在一九六六年论文中提出此问。Formal Conjectures 作者记录了对应的 Lean 陈述。Declan Gessel 使用 Codex 中的 GPT-6 Astra 得到有限反例，Jig 验证了该否证。",
+      "motivation": "埃尔德什询问，把初始区间延长后，固定生成集的倍数所占的比例能否达到原来的两倍。",
+      "statement": "设 $A$ 为非空的有限正整数集合。对每个正整数 $x$，令 $B(x)$ 表示不超过 $x$ 且能被 $A$ 中至少一个元素整除的正整数个数。每个整数只计一次。当 $m>n\\geq\\max A$ 时，是否总有\n$$\n\\frac{B(m)}{m}<2\\,\\frac{B(n)}{n}\\,?\n$$",
+      "title": "倍数集的密度能否翻倍（埃尔德什问题 488）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-035105-27FF-DensityDoublingBoundForSetsOfMultiples",
+  "review_scope": {
+    "boundary_cases": "n 可以等于 max A，m 与 n 的相等情形排除。B(x) 包含右端点。若 A 含一，两密度同为一。若长端密度恰为短端的两倍，严格上界已失败。",
+    "correspondence": {
+      "conclusion": "对所有合规 A、n、m，较长区间的有理数密度严格小于较短区间密度的两倍。一个合规三元组若达到或超过两倍，即可否证。",
+      "correspondence": "把原文序列取成集合或把集合升序枚举，所得计数完全相同。Lean 自然数计数转换为有理数，保留两个端点的分母和原文的严格小于。两种语言题面及假设对应同一目标。",
+      "definitions": "A 是严格递增生成元序列的元素集。B 在每个正整数 x 处数出区间从一到 x 内至少被一个 a 整除的正整数，每个整数只计一次。Lean 使用有限闭区间、存在性过滤和基数。",
+      "hypotheses": "A 非空且不含零，并且任意 a 属于 A 都满足 a ≤ n。等价地 n ≥ max A。m 必须严格大于 n，前述条件给出两者均为正。",
+      "reviewer": "site-review-sUsLEbMCZEk-gMumWMS7BD5IgudfOb5225cuvlA7JQk",
+      "scope": "登记范围为 1966 年正向倍数版的式（1）。单元素趋近和第 6 题末的无统一正下界是原文旁注。第 7 题另有极值条件。后续存在有限反例足以完整回答式（1），任意放大倍数的结论更强。",
+      "source_statement": "采用 Erdős 1966 年匈牙利文印本第 150 页第 2 节第 6 题式（1），即 PDF 第 16 页。第 135 页引言规定相关字母代表正整数。该题问固定有限生成集的倍数密度在延长区间后是否总满足严格两倍界。"
+    },
+    "dependencies": "目标使用 Mathlib 的 Finset、自然数整除和有理数运算。固定 Formal Conjectures 文件只提供等价命题的对读。Jig 的有限计数否证经正分母的交叉乘积等价连接到冻结命题，Lean4Human 证明须由题仓必需 CI 及对应的交付产物验收。",
+    "domains": "A 在非空无零的有限自然数集合中取遍。x 是计数函数的局部自然数参数，计数枚举正整数。n 与 m 全称量化，在原条件下为正整数，比较值属于有理数。",
+    "nonvacuity": "A = {2}、n = 2、m = 3 满足全部前提，B(n) 与 B(m) 都等于一。一般地，所有生成元本身都在短区间内且被覆盖，故 B(n) 至少是 A 的基数且为正。",
+    "preparer": "site-publication-29957f0f35ee35a9b6e158e741f2f8040ad2e86e",
+    "reviewer": "site-review-sUsLEbMCZEk-gMumWMS7BD5IgudfOb5225cuvlA7JQk",
+    "source_sha256": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34",
+    "target_digest": "deb95dbb31fd5c8d0149d953c40e68cde7a69648823d7715e0e4a0971f308661"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 2, Problem 6, equation (1), printed p. 150 (PDF p. 16)",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the multiples question in the cited 1966 paper. The Formal Conjectures Authors recorded the corresponding Lean statement. Declan Gessel, working with GPT-6 Astra in Codex, supplied the finite counterexample verified by Jig.",
+    "revision": "29957f0f35ee35a9b6e158e741f2f8040ad2e86e",
+    "sha256": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34"
+  },
+  "source_digest": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34",
+  "sources": {
+    "README.md": {
+      "sha256": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (A : Finset ℕ), A.Nonempty → 0 ∉ A →\n  let B : ℕ → ℕ := fun x =>\n    ((Finset.Icc 1 x).filter (fun b => ∃ a ∈ A, a ∣ b)).card\n  ∀ (n m : ℕ), n < m → (∀ a ∈ A, a ≤ n) →\n    (B m : ℚ) / (m : ℚ) < 2 * ((B n : ℚ) / (n : ℚ))\n)\n",
+    "state": "preparing",
+    "target_digest": "deb95dbb31fd5c8d0149d953c40e68cde7a69648823d7715e0e4a0971f308661"
+  },
+  "target_id": "proposition"
+}

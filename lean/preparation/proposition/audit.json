@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A may contain 1. Every positive integer is then covered, so the two densities equal 1 and the strict inequality holds.",
+      "clause": "en-generators",
+      "conclusion": "The asserted bound must hold for each such A and every admissible pair of endpoints. The domain of A is the entire class in the English statement.",
+      "definitions": "An increasing finite sequence of positive generators in the paper and the sorted enumeration of a nonempty Finset of positive naturals determine each other.",
+      "dependencies": "Finset supplies finiteness and distinctness. The Formal Conjectures rendition restricts to 1 ∉ A. The missing case follows from the full coverage by 1.",
+      "hypotheses": "A.Nonempty and 0 ∉ A together make A a nonempty set of positive integers because zero is the only nonpositive natural number.",
+      "nonvacuity": "The singleton {2} satisfies both generator conditions, and n = 2, m = 3 satisfies the later endpoint conditions.",
+      "quantifiers": "The outer universal quantifier covers every admissible A. The later counts and endpoint comparisons use that same choice of A.",
+      "scope_and_credit": "The positive generator convention appears on page 135 of the 1966 paper by Paul Erdős. The outer domain follows the printed question on page 150.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count includes a covered right endpoint. Lean also defines B(0) on an empty interval, and endpoint positivity keeps that case outside the density comparison.",
+      "clause": "en-count",
+      "conclusion": "The two numerators are the values of this same function B at m and n, so their comparison uses a fixed set of multiples.",
+      "definitions": "The filter on Finset.Icc 1 x keeps precisely those positive b at most x with a divisor in A. Taking its cardinality counts b once.",
+      "dependencies": "Mathlib's Finset.Icc, filter and card give a finite cardinality. This is also the explicit count used in the fixed Jig statement.",
+      "hypotheses": "The inclusive interval enforces positivity and the upper cutoff even before the divisibility test. The generators inherit the outer hypotheses on A.",
+      "nonvacuity": "For A = {2, 3} and x = 6 the eligible integers are 2, 3, 4 and 6. The two witnesses for 6 still give one entry.",
+      "quantifiers": "For each cutoff x under a fixed A, a candidate b is counted if at least one a in A witnesses a divides b. The witness may vary with b.",
+      "scope_and_credit": "The printed sequence of b values is increasing, with the Hungarian text specifying multiples of at least one a. The English count preserves that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n may equal max A. Equality m = n is excluded, and the constraints rule out n or m equal to zero.",
+      "clause": "en-scales",
+      "conclusion": "The universal comparison applies to each ordered pair passing both conditions. The statement imposes no separate upper bound on m.",
+      "definitions": "For a nonempty finite set, n ≥ max A is equivalent to every member a being at most n. Hence the Lean membership implication gives the required upper bound.",
+      "dependencies": "The implication on all members gives the same condition as the upstream A.max ≤ n after interpreting Finset.max on a nonempty set.",
+      "hypotheses": "Choosing any a in A gives 1 ≤ a ≤ n by the outer hypotheses and the upper bound. The strict condition n < m then implies both cutoffs are positive.",
+      "nonvacuity": "A = {2, 3}, n = 3 and m = 4 reaches the permitted boundary n = max A and satisfies the strict ordering.",
+      "quantifiers": "For each fixed admissible A, both n and m are universally quantified. The inner quantifier checks every member a of A against n.",
+      "scope_and_credit": "The printed aₖ ≤ n and minden m > n give the endpoint rules. The English assumptions and the order of the endpoint symbols in the display agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two densities have ratio exactly 2, the strict comparison fails. Equal positive densities satisfy the comparison.",
+      "clause": "en-bound",
+      "conclusion": "The positive proposition asserts a strict upper bound. The verified external witness has n B(m) > 2 m B(n), so it proves the negative answer.",
+      "definitions": "The casts put the two counts and denominators in the rationals, with factor 2 multiplying the density at the smaller endpoint n.",
+      "dependencies": "The finite Jig witness and its count are enough for a rational analogue after casting the natural products and dividing by positive mn.",
+      "hypotheses": "Both endpoints are positive by nonemptiness, positivity of generators and n < m. Clearing denominators therefore preserves the comparison.",
+      "nonvacuity": "For a singleton {a}, n = 2a − 1 and m = 2a give ratio 2 − 1/a. At a = 2 the ratio is 3/2, illustrating strict satisfaction.",
+      "quantifiers": "The display is the conclusion under every admissible A, n and m. Negating the whole proposition allows one admissible triple witnessing failure.",
+      "scope_and_credit": "Erdős posed equation (1) in 1966. Gessel's later result verified by Jig addresses this full comparison. Site proof acceptance requires its own fixed-target receipt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "生成集可以含一，届时所有正整数都被覆盖，两个合法端点的密度都等于一。",
+      "clause": "zh-generators",
+      "conclusion": "严格两倍界须对所有合规生成集的端点成立。生成集在延长区间时保持同一个选择。",
+      "definitions": "原文从 a₁ 到 aₖ 严格递增，取元素集得到有限集合，沿自然数次序枚举又可恢复原列。",
+      "dependencies": "有限集合使用 Mathlib 的 Finset。Formal Conjectures 另排除一，本站目标直接包含有一时的平凡成立情形。",
+      "hypotheses": "Finset 指定有限性，A.Nonempty 保证至少一项，0 ∉ A 在自然数域内保证每一项严格为正。",
+      "nonvacuity": "生成集取只有二的一元集时，n 取二且 m 取三即满足正性、非空、生成元上界和端点顺序。",
+      "quantifiers": "中文的“设”引入任意生成集而非某个见证集。对每个合规 A，其后的 B、n 与 m 都按该次选择解释。",
+      "scope_and_credit": "第 135 页引言规定使用正整数，第 150 页第 6 题允许任意所示有限序列。原问署名为保罗·埃尔德什。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 x 本身是某个生成元的倍数便计入。自然数零处的 Lean 扩展为空集计数，合法密度的端点均为正。",
+      "clause": "zh-count",
+      "conclusion": "比较两端的分子均使用这一定义。共同倍数只有一个集合元素，正好落实中文题面的去重计数。",
+      "definitions": "闭区间从一到 x。过滤条件是 a 整除 b，最后按通过过滤的 b 取基数，整除见证数不参与计数。",
+      "dependencies": "计数依赖 Mathlib 的有限区间和自然数整除，定义与 Jig 固定声明第 30 至 31 行的 multiples 一致。",
+      "hypotheses": "候选数的正性和上界来自闭区间，见证 a 必须属于外层已经限定为非空有限正整数集的 A。",
+      "nonvacuity": "取 A 为二和三组成的集合且 x 为六，符合条件的四项为二、三、四、六，六只有一个计数单位。",
+      "quantifiers": "固定 A 后对每个正端点 x 定义 B。每个候选 b 单独判断是否存在属于 A 且整除 b 的生成元。",
+      "scope_and_credit": "原文说至少一个 a 的倍数，且按递增 bᵢ 累加。带整除否定词的其他版本使用不同的计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 允许取最大生成元，较大端点也包含在自身计数区间。n、m 不可能为零。",
+      "clause": "zh-scales",
+      "conclusion": "在生成元上界成立且 m 较大时需要比较密度。若 m 等于 n 或 n 低于最大生成元，条件不触发结论。",
+      "definitions": "由于生成集非空且有限，所有生成元小于等于 n 与最大生成元小于等于 n 等价。",
+      "dependencies": "此处使用自然数序与有限集的成员关系。上游的 Finset.max 条件能在非空条件下展开为同一成员上界。",
+      "hypotheses": "从非空生成集任选 a，可得 1 ≤ a ≤ n。再用 n < m 即得到中文要求的两个正端点。",
+      "nonvacuity": "取 A 为二和三组成的集合、n 为三、m 为四。每个生成元至多为三，严格端点顺序也成立。",
+      "quantifiers": "对已选定的 A，全称量化 n 和 m。上界子式中的全称量词遍历 A 的成员，每个成员都必须通过。",
+      "scope_and_credit": "中文不等式与印本第 150 页的 aₖ ≤ n 及 m > n 同向，保留 aₖ 正好等于 n 的边界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好翻倍已经足以否证严格上界。原文的单生成元趋近例在每个有限参数处仍严格低于两倍。",
+      "clause": "zh-bound",
+      "conclusion": "冻结目标编码严格两倍上界，外部反例满足长端密度严格大于两倍短端密度，因而推出全称命题的否定。",
+      "definitions": "两个密度均按有理数除法计算，左边使用较长区间，右边仅将较短区间的密度乘以二。",
+      "dependencies": "从 Jig 的自然数交叉乘积式到本站有理数目标需要同一闭区间计数、自然数到有理数保序以及两个分母为正。",
+      "hypotheses": "每个生成元为正且至少有一个生成元受 n 上界约束，因此 n 和 m 同为正，乘 mn 保持不等号方向。",
+      "nonvacuity": "取单生成元二、n 为三且 m 为四，两个计数为一和二，密度比为三比二。原题要求覆盖这个实例及所有其他合规实例。",
+      "quantifiers": "“是否总有”在全部合规 A、n、m 上提出严格不等式。找到一组合规数据且显示式不成立即可否证。",
+      "scope_and_credit": "第 6 题式（1）界定本题的验收范围。Gessel 的固定证明完整否证该式，任意放大倍数的后续结果给出了更强的陈述。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d69f8b7b18215bc16a3373273e52236873476889745c2c4b719564a0d4fb1954",
+  "repository": "lean4human/L4H-20261214-035105-27FF-DensityDoublingBoundForSetsOfMultiples",
+  "reviewer_operation": "site-review-sUsLEbMCZEk-gMumWMS7BD5IgudfOb5225cuvlA7JQk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "按冻结匈牙利文印本第 135 页的正整数约定及第 150 页第 2 节第 6 题式（1）核读。生成集 A 的全称范围、依赖 A 的正向倍数去重计数、所有 n ≥ max A 和 m > n、两个分母和严格因子二均在双语稿及 Lean 得到完整覆盖。原文紧随式（1）的单元素例说明密度比可从下方逼近二，后半段说明没有统一正下界，第 7 题另问极值。证明冻结目标可答“是”，证明其否定可答“否”。Jig 的完整外部反例给出后一方向，本站目标准入与证明回执仍按该题仓流程认定。",
+  "source_digest": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34",
+  "target_id": "proposition"
+}
