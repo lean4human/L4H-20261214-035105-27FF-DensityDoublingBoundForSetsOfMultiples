@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "deb95dbb31fd5c8d0149d953c40e68cde7a69648823d7715e0e4a0971f308661",
       "source": {
-        "revision": "d22b38c26d67f5e52df6a29d193f16c85bc33992",
+        "revision": "29957f0f35ee35a9b6e158e741f2f8040ad2e86e",
         "path": "README.md",
-        "sha256": "24371d99c21b14de58fdfff48ff2e1633a809d4023e2ed84269574d0f73ad210",
+        "sha256": "dda013c3b9fd882f569c5e7573801bbe7b75aee13a9609f1c43277caf15a0b34",
         "authors": [
           "Paul Erdős"
         ],
         "locator": "Section 2, Problem 6, equation (1), printed p. 150 (PDF p. 16)",
-        "prior_credit": "Paul Erdős posed the question in the cited 1966 paper. The Formal Conjectures authors recorded the corresponding Lean statement in the linked revision."
+        "prior_credit": "Paul Erdős posed the multiples question in the cited 1966 paper. The Formal Conjectures Authors recorded the corresponding Lean statement. Declan Gessel, working with GPT-6 Astra in Codex, supplied the finite counterexample verified by Jig."
       },
       "reading": {
         "en": {
