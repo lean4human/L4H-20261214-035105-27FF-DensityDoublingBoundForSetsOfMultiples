@@ -21,9 +21,9 @@ Authors: Paul Erdős
 
 Location: Section 2, Problem 6, equation (1), printed p. 150 (PDF p. 16)
 
-Paul Erdős posed the question in the cited 1966 paper. The Formal Conjectures authors recorded the corresponding Lean statement in the linked revision.
+Paul Erdős posed the multiples question in the cited 1966 paper. The Formal Conjectures Authors recorded the corresponding Lean statement. Declan Gessel, working with GPT-6 Astra in Codex, supplied the finite counterexample verified by Jig.
 
-Previous manuscript commit: `a09cd7f34ee1d1c0913df775fce09ef25fb6aff1`
+Previous manuscript commit: `d22b38c26d67f5e52df6a29d193f16c85bc33992`
 
 ## 中文题名
 
