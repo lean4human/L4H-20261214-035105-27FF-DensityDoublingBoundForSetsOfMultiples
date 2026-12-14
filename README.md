@@ -15,6 +15,35 @@ Paul Erdős, Remarks on Number Theory V. Extremal Problems in Number Theory II, 
 
 Let $A$ be a nonempty finite set of positive integers, and let $m$ and $n$ be positive integers satisfying $m>n\geq\max A$.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Section 2, Problem 6, equation (1), printed p. 150 (PDF p. 16)
+
+Paul Erdős posed the question in the cited 1966 paper. The Formal Conjectures authors recorded the corresponding Lean statement in the linked revision.
+
+Previous manuscript commit: `a09cd7f34ee1d1c0913df775fce09ef25fb6aff1`
+
+## 中文题名
+
+倍数集的密度能否翻倍（埃尔德什问题 488）
+
+## 中文题面
+
+设 $A$ 为非空的有限正整数集合。对每个正整数 $x$，令 $B(x)$ 表示不超过 $x$ 且能被 $A$ 中至少一个元素整除的正整数个数。每个整数只计一次。当 $m>n\geq\max A$ 时，是否总有
+$$
+\frac{B(m)}{m}<2\,\frac{B(n)}{n}\,?
+$$
+
+## 中文假设
+
+设 $A$ 为非空的有限正整数集合，$m$ 和 $n$ 为满足 $m>n\geq\max A$ 的正整数。
+
+## 中文来源说明
+
+保罗·埃尔德什，《数论札记 V：数论中的极值问题 II》，Matematikai Lapok 第 17 卷（1966），第 135–155 页，第 150 页第 2 节第 6 题，式（1）。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
